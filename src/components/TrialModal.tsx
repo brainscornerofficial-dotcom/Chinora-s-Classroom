@@ -5,7 +5,7 @@ import { X, ArrowRight, CheckCircle2, Calendar, Clock, BookOpen, User, Mail, Pho
 interface TrialModalProps {
   isOpen: boolean;
   onClose: () => void;
-  subjects: { name: string }[];
+  subjects: { name: string; icon?: React.ReactNode | string }[];
 }
 
 export default function TrialModal({ isOpen, onClose, subjects }: TrialModalProps) {
@@ -72,12 +72,21 @@ export default function TrialModal({ isOpen, onClose, subjects }: TrialModalProp
                           key={s.name}
                           type="button"
                           onClick={() => setFormData({ ...formData, subject: s.name })}
-                          className={`p-4 rounded-2xl border text-left transition-all ${
+                          className={`p-4 rounded-2xl border text-left transition-all flex items-center gap-3 ${
                             formData.subject === s.name 
                               ? 'border-emerald-600 bg-emerald-50 text-emerald-900 ring-1 ring-emerald-600' 
                               : 'border-stone-200 hover:border-stone-300'
                           }`}
                         >
+                          {s.icon && (
+                            <div className={`w-10 h-10 shrink-0 rounded-xl flex items-center justify-center text-lg ${
+                              formData.subject === s.name 
+                                ? 'bg-emerald-100 text-emerald-700' 
+                                : 'bg-stone-100 text-stone-600'
+                            }`}>
+                              {s.icon}
+                            </div>
+                          )}
                           <span className="text-sm font-medium">{s.name}</span>
                         </button>
                       ))}
