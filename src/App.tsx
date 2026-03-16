@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "motion/react";
+import TrialModal from "./components/TrialModal";
 import { 
   BookOpen, 
   GraduationCap, 
@@ -142,6 +143,7 @@ const CTAButton = ({
 export default function App() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [isTrialModalOpen, setIsTrialModalOpen] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 50);
@@ -226,8 +228,8 @@ export default function App() {
               We provide a nurturing environment where children can explore, learn, and grow from anywhere in the world. Our classes are designed to be engaging, effective, and tailored to every child's unique pace.
             </p>
             <div className="flex flex-col sm:flex-row gap-4">
-              <CTAButton variant="primary">Enroll Now <ArrowRight className="w-5 h-5" /></CTAButton>
-              <CTAButton variant="outline" onClick={() => scrollTo('pricing')}>Book a Trial Class</CTAButton>
+              <CTAButton variant="primary" onClick={() => scrollTo('enrollment-form')}>Enroll Now <ArrowRight className="w-5 h-5" /></CTAButton>
+              <CTAButton variant="outline" onClick={() => setIsTrialModalOpen(true)}>Book a Trial Class</CTAButton>
             </div>
           </motion.div>
 
@@ -626,7 +628,7 @@ export default function App() {
               <p className="text-stone-400 leading-relaxed mb-8">
                 Inspiring young minds through fun and interactive online learning. Join our global community today.
               </p>
-              <CTAButton variant="secondary">Join a Free Trial</CTAButton>
+              <CTAButton variant="secondary" onClick={() => setIsTrialModalOpen(true)}>Join a Free Trial</CTAButton>
             </div>
             
             <div className="grid grid-cols-2 md:grid-cols-3 gap-16">
@@ -660,6 +662,7 @@ export default function App() {
           </div>
         </div>
       </footer>
+      <TrialModal isOpen={isTrialModalOpen} onClose={() => setIsTrialModalOpen(false)} subjects={subjects} />
     </div>
   );
 }
